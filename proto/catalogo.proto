@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option go_package = "./pb";
+
+package catalogo;
+
+service CatalogoService {
+  rpc ObterAnime (AnimeRequest) returns (AnimeResponse);
+}
+
+message AnimeRequest {
+  string anime_id = 1;
+}
+
+message AnimeResponse {
+  string id = 1;
+  string titulo = 2;
+  string sinopse = 3;
+  repeated string episodios = 4;
+}
